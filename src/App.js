@@ -2,6 +2,7 @@
 // import './App.css';
 import Video1 from './videos/ReactGridDashboardVideo.mp4'
 import Video2 from './videos/ReactNativeAppVideo.mp4'
+import Video3 from './videos/GraphicsBuilderVideo.mp4'
 import CV from './documents/Alfin_CV.pdf'
 
 function App() {
@@ -35,9 +36,10 @@ function App() {
         My Works
       </p>
 
+      {/* ROW 1  =====================================================*/}
       <div className=" w-full columns-1 lg:columns-2 mt-16 px-10">
 
-        <div className='py-8 mx-auto max-w-max'>
+        <div className='py-8 mx-auto max-w-max overflow-hidden'>
 
           <p className=" text-slate-300 text-lg">
             React Grid Dashboard
@@ -50,20 +52,20 @@ function App() {
 
           <p className=" text-slate-300 max-w-lg text-justify">
             React application using react-grid-layout library to create a customizable Dashboard.
-            Widgets can be created, deleted, moved and resized by the user. Responsive Highcharts
-            container is used to display graphs inside the widget. Demo available on CodeSandbox.
+            Widgets can be created, deleted, moved and resized by the user.
+            Demo available on CodeSandbox.
           </p>
 
           <br />
 
-          <a href='https://codesandbox.io/s/react-grid-dashboard-zhfsq'
+          <a target='_blank' href='https://codesandbox.io/s/react-grid-dashboard-zhfsq'
             className='text-slate-300 mr-4 text-blue-500'>
             CodeSandbox
           </a>
 
         </div>
 
-        <div className='py-8 mx-auto max-w-max'>
+        <div className='py-8 mx-auto max-w-max overflow-hidden'>
 
           <p className=" text-slate-300 text-lg">
             Bt Xpress Mobile App
@@ -82,18 +84,48 @@ function App() {
 
           <br />
 
-          <a href='https://apps.apple.com/za/app/bt-xpress-mobile/id1635104413'
+          <a target='_blank' href='https://apps.apple.com/za/app/bt-xpress-mobile/id1635104413'
             className='text-slate-300 mr-4 text-blue-500'>
             Apple App store
           </a>
 
-          <a href='https://play.google.com/store/apps/details?id=com.adeptus.btxpressmobile'
+          <a target='_blank' href='https://play.google.com/store/apps/details?id=com.adeptus.btxpressmobile'
             className='text-slate-300 text-blue-500'>
             Google Play store
           </a>
 
 
         </div>
+
+      </div>
+
+
+      {/* ROW 2  =====================================================*/}
+      <div className=" w-full columns-1 lg:columns-2 px-10">
+
+        <div className='py-8 mx-auto max-w-max overflow-hidden'>
+
+          <p className=" text-slate-300 text-lg">
+            Graphics Builder
+          </p>
+
+          <video key={'video3'} className='my-4' width="540" autoPlay muted loop>
+            <source src={Video3} type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+
+          <p className=" text-slate-300 max-w-lg">
+            Graphics builder is a core component of the BMS web application project.
+            The purpose of this component is to allow the user to create and view 
+            an interactive graphical layout of the equipment.
+          </p>
+
+
+        </div>
+
+       
+
+
 
       </div>
 

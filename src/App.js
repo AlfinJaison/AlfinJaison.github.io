@@ -45,7 +45,7 @@ function App() {
             React Grid Dashboard
           </p>
 
-          <video key={'video1'} className='my-4' width="540" autoPlay muted loop>
+          <video key={'video1'} className='my-4' width="540" controls preload="metadata" muted>
             <source src={Video1} type="video/mp4" />
             Your browser does not support the video tag.
           </video>
@@ -71,7 +71,7 @@ function App() {
             Bt Xpress Mobile App
           </p>
 
-          <video key={'video2'} className='my-4' width="540" autoPlay muted loop>
+          <video key={'video2'} className='my-4' width="540" controls preload="metadata" muted>
             <source src={Video2} type="video/mp4" />
             Your browser does not support the video tag.
           </video>
@@ -109,7 +109,7 @@ function App() {
             Graphics Builder
           </p>
 
-          <video key={'video3'} className='my-4' width="540" autoPlay muted loop>
+          <video key={'video3'} className='my-4' width="540" controls preload="metadata" muted>
             <source src={Video3} type="video/mp4" />
             Your browser does not support the video tag.
           </video>

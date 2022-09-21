@@ -3,7 +3,6 @@
 import Video1 from './videos/ReactGridDashboardVideo.mp4'
 import Video2 from './videos/ReactNativeAppVideo.mp4'
 import Video3 from './videos/GraphicsBuilderVideo.mp4'
-import CV from './documents/Alfin_CV.pdf'
 
 function App() {
   return (
@@ -28,7 +27,7 @@ function App() {
       </div>
 
       <a className='hover:bg-slate-600 mt-16 mx-auto block w-32 leading-10 h-11 border-2 text-center text-slate-300 rounded-full'
-        href={CV} download="Alfin CV.pdf">Download CV</a>
+        href={'/Alfin-CV.pdf'} download="Alfin-CV.pdf">Download CV</a>
 
 
 

@@ -1,6 +1,7 @@
 // import logo from './logo.svg';
 // import './App.css';
 import React, { useEffect, useState } from 'react';
+import ScrollIndicator from './Components/ScrollIndicator';
 import Section from './Components/Section';
 
 function App() {
@@ -18,9 +19,11 @@ function App() {
   return (
     <div className="overflow-auto pb-28 w-full min-h-screen bg-gradient-to-r from-slate-800 to-slate-600 ">
 
-      <div className="container mx-auto max-w-lg mt-28 px-10">
+      <ScrollIndicator/>
 
-        <p className=" text-slate-300 mb-2">
+      <div className="container mx-auto max-w-lg mt-36 px-10">
+
+        <p className=" text-slate-300 mb-2 text-lg">
           Software Developer
         </p>
 
@@ -41,7 +44,7 @@ function App() {
 
 
 
-      <p className=' mt-28 mb-16 mx-10 w-max text-slate-300 text-2xl border-b-2 border-gray-600 '>
+      <p className='mt-72 mb-16 mx-10 w-max text-slate-300 text-2xl border-b-2 border-gray-600 '>
         My Works
       </p>
 

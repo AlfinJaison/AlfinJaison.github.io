@@ -9,7 +9,7 @@ export default function Section({ type, video, title, content, links }) {
 
             >
 
-                <div className='mt-14 mx-auto lg:ml-10 lg:mr-10 lg:inline-block' style={{ maxWidth: 720 }}>
+                <div className='lg:mt-10 mx-auto lg:ml-10 lg:mr-10 lg:inline-block' style={{ maxWidth: 720 }}>
 
                     <p className=" text-slate-300 text-2xl mb-2 ">
                         {title}

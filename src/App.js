@@ -44,7 +44,7 @@ function App() {
 
 
 
-      <p className='mt-72 mb-16 mx-10 w-max text-slate-300 text-2xl border-b-2 border-gray-600 '>
+      <p className='mx-auto mt-72 mb-16 w-max text-slate-300 text-2xl border-b-2 border-gray-600 '>
         My Works
       </p>
 

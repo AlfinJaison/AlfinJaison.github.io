@@ -3,7 +3,7 @@ import React from "react";
 export default function Section({ type, video, title, content, links }) {
 
     return (
-        <div className={type === 'bg' ? 'bg-slate-800 bg-opacity-20' : ''}>
+        <div className={type === 'bg' ? 'bg-slate-600 bg-opacity-10' : ''}>
 
             <div className="p-10  w-full max-w-7xl columns-1 lg:columns-2 overflow-auto mx-auto"
 

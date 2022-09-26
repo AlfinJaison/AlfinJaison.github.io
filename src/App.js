@@ -17,7 +17,7 @@ function App() {
   }, [])
 
   return (
-    <div className="overflow-auto pb-28 w-full min-h-screen bg-gradient-to-r from-slate-800 to-slate-600 ">
+    <div className="overflow-auto pb-28 w-full min-h-screen bg-slate-800 ">
 
       <ScrollIndicator/>
 

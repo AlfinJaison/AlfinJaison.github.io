@@ -3,7 +3,7 @@ import React from "react";
 export default function Section({ type, video, title, content, links }) {
 
     return (
-        <div className={type === 'bg' ? 'bg-slate-600 bg-opacity-10' : ''}>
+        <div className={type === 'bg' ? 'bg-[#17283b]' : ''}>
 
             <div className="p-10  w-full max-w-7xl columns-1 lg:columns-2 overflow-auto mx-auto"
 
@@ -11,11 +11,11 @@ export default function Section({ type, video, title, content, links }) {
 
                 <div className='lg:mt-10 mx-auto lg:ml-10 lg:mr-10 lg:inline-block' style={{ maxWidth: 720 }}>
 
-                    <p className=" text-slate-300 text-2xl mb-2 ">
+                    <p className="mb-2 text-2xl text-[#dce9f7]">
                         {title}
                     </p>
 
-                    <p className=" text-slate-300  text-justify">
+                    <p className="text-justify text-[#b8c8dc]">
                         {content}
                     </p>
 
@@ -25,7 +25,7 @@ export default function Section({ type, video, title, content, links }) {
                     {
                         links.map((link, index) => (
                             <a key={title + 'Link' + index} target='_blank' href={link[1]}
-                                className='mr-4 text-blue-500'>
+                                className='mr-4 text-[#7dd3fc] transition-colors hover:text-[#bae6fd]'>
                                 {link[0]}
                             </a>
 

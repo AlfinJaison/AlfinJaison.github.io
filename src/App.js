@@ -1,7 +1,6 @@
 // import logo from './logo.svg';
 // import './App.css';
 import React, { useEffect, useState } from 'react';
-import ScrollIndicator from './Components/ScrollIndicator';
 import Section from './Components/Section';
 
 function App() {
@@ -17,36 +16,37 @@ function App() {
   }, [])
 
   return (
-    <div className="overflow-auto pb-28 w-full min-h-screen bg-slate-800 ">
+    <div className="overflow-auto pb-28 w-full min-h-screen bg-[#101923]">
 
-      <ScrollIndicator/>
+      <header className="mx-auto max-w-7xl px-10 pt-12 pb-10 sm:pt-16 sm:pb-14 lg:pl-20">
+        <div className="flex flex-col items-start">
+          <h1 className="text-[#eef6ff] text-5xl leading-tight sm:text-6xl tracking-wider">
+            Alfin Jaison
+          </h1>
 
-      <div className="container mx-auto max-w-lg mt-36 px-10">
+          <p className="mt-4 border-l-2 border-[#67d4ff] pl-3 text-lg text-[#b8c8dc] sm:text-xl">
+            Software Developer
+          </p>
 
-        <p className=" text-slate-300 mb-2 text-lg">
-          Software Developer
-        </p>
+          <nav aria-label="Profile links" className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm sm:text-base">
+            <a className="text-[#7dd3fc] underline-offset-4 transition-colors hover:text-[#bae6fd] hover:underline" href="https://github.com/AlfinJaison" target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+            <a className="text-[#7dd3fc] underline-offset-4 transition-colors hover:text-[#bae6fd] hover:underline" href="https://linkedin.com/in/alfin-jaison" target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+            <a className="text-[#7dd3fc] underline-offset-4 transition-colors hover:text-[#bae6fd] hover:underline" href="https://github.com/AlfinJaison/AlfinJaison.github.io/blob/master/Alfin-CV.pdf" target="_blank" rel="noreferrer">
+              CV
+            </a>
+          </nav>
+        </div>
+      </header>
 
-        <p className="font-bold text-slate-300 text-4xl tracking-wider">
-          Alfin Jaison
-        </p>
-
-        <p className=" text-slate-300 mt-4 text-justify">
-          Experienced in software development and testing, as well as deployment and support using agile development methodologies.
-          Proficient in Web and Cross Platform Mobile development.
-          Knowledgeable in various platforms and languages.
-        </p>
-
+      <div className="mx-auto mb-8 max-w-7xl px-10 lg:pl-20">
+        <h2 className="w-fit border-b-2 border-[#67d4ff] pb-3 text-2xl font-semibold text-[#eef6ff] sm:text-3xl">
+          Projects
+        </h2>
       </div>
-
-      <a className='hover:bg-slate-600 mt-16 mx-auto block w-32 leading-10 h-11 border-2 text-center text-slate-300 rounded-full'
-        href={'/Alfin-CV.pdf'} download="Alfin-CV.pdf">Download CV</a>
-
-
-
-      <p className='mx-auto mt-72 mb-16 w-max text-slate-300 text-2xl border-b-2 border-gray-600 '>
-        My Works
-      </p>
 
 
       {

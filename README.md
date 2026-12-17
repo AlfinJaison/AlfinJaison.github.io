@@ -1,70 +1,47 @@
-# Getting Started with Create React App
+# Alfin Jaison · Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Personal portfolio built with React and Tailwind CSS on the **Aurora design system**: glass surfaces, mouse-tracked `GlowCard`s, an animated aurora backdrop and scroll-triggered motion.
 
-## Available Scripts
+## Run locally
 
-In the project directory, you can run:
+```sh
+npm install
+npm start        # http://localhost:3000
+npm run build    # production build in build/
+```
 
-### `npm start`
+## Editing content
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+All copy lives in [`src/data/profile.js`](src/data/profile.js): profile, stats, experience, projects, skills, education and awards. Static files live in `public/`: the demo videos in `public/Assets/` and the résumé at `public/Alfin-CV.pdf`. To update your CV, replace that file and push.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Aurora design system
 
-### `npm test`
+`src/design-system/`
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Piece | What it does |
+|---|---|
+| `AuroraBackground` | Fixed, blurred light bands. Animates only `transform`, and stops under reduced motion. |
+| `GlassCard` / `.glass` | Translucent `backdrop-blur` surface, with a solid fallback where `backdrop-filter` isn't supported. |
+| `GlowCard` | Glass card with a pointer-following spotlight and lit border. Pointer moves are batched into one CSS-variable write per frame, with no React re-renders. Turned off for touch input and reduced motion. |
+| `Reveal` | Fade-up on first view through one shared `IntersectionObserver`. Each element is unobserved after it reveals. |
+| `useActiveSection` | IntersectionObserver scroll-spy for the nav. |
+| `useReducedMotion` | Follows `prefers-reduced-motion` live. The CSS also turns off every animation and transition. |
 
-### `npm run build`
+Performance notes: demo videos load only when you click to play them. The FinSight GIF loads only once it's near the viewport. Nothing listens to scroll events.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Deployment
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+`.github/workflows/deploy.yml` builds on every push to `main` and publishes the site with GitHub Pages. This one repo holds the code, the assets and the deploy, so no second repo or access token is needed.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### One-time switch to the root URL
 
-### `npm run eject`
+To serve the site at `https://alfinjaison.github.io/`:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. Rename or archive the old `AlfinJaison.github.io` repo on GitHub, for example to `old-site`. The name has to be free before step 2.
+2. Rename this repo to `AlfinJaison.github.io` in **Settings → General**.
+3. In **Settings → Pages**, set **Source** to **GitHub Actions**.
+4. Push to `main`, or run the workflow from the **Actions** tab.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The old links keep working: `/Alfin-CV.pdf` and `/Assets/*.mp4` are at the same paths. Other project sites, such as `/rift-duel/`, are served from their own repos and aren't affected.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+`"homepage": "."` in `package.json` keeps all paths relative, so the same build also works under a sub-path if the repo keeps a different name.

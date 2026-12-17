@@ -86,6 +86,20 @@ export const experience = [
 // Featured = current, backend/AI-heavy work. Archive = earlier frontend work with demo videos.
 export const featuredProjects = [
   {
+    title: 'SyncBoard',
+    kicker: 'Real-time collaborative task board',
+    description:
+      'A task board several people edit at once: drag a card in one window and it moves in every other, with live cursors, presence and a highlight on cards others are dragging. ' +
+      'Each board is a Yjs CRDT synced over WebSockets, so concurrent edits merge without locks; edits persist offline in IndexedDB.',
+    points: ['Next.js App Router (Server + Client Components)', 'Keyboard-accessible drag-and-drop', 'WebSocket integration tests in CI'],
+    stack: ['Next.js', 'React', 'TypeScript', 'Yjs', 'WebSockets', 'dnd-kit', 'Tailwind CSS'],
+    links: [
+      { label: 'Live demo', href: 'https://alfinjaison.github.io/syncboard/' },
+      { label: 'Source', href: 'https://github.com/AlfinJaison/syncboard' },
+    ],
+    media: { type: 'image', src: 'https://raw.githubusercontent.com/AlfinJaison/syncboard/main/docs/media/syncboard-demo.gif', alt: 'SyncBoard demo: two windows on one board; a card dragged in one moves in the other, with live cursors' },
+  },
+  {
     title: 'FinSight',
     kicker: 'AI-assisted digital banking',
     description:
@@ -148,7 +162,7 @@ export const skills = [
   { group: 'AI', items: ['RAG', 'LLM integration', 'OpenAI', 'Ollama', 'pgvector', 'Embeddings'] },
   { group: 'Data', items: ['PostgreSQL', 'Cassandra', 'MySQL'] },
   { group: 'Cloud & DevOps', items: ['GCP', 'Kubernetes', 'Docker', 'Terraform', 'Jenkins', 'GitHub Actions'] },
-  { group: 'Frontend', items: ['React', 'TypeScript', 'Redux Toolkit', 'Next.js', 'Angular', 'Tailwind CSS', 'Storybook'] },
+  { group: 'Frontend', items: ['React', 'TypeScript', 'Redux Toolkit', 'Next.js', 'Yjs', 'WebSockets', 'dnd-kit', 'Angular', 'Tailwind CSS', 'Storybook'] },
   { group: 'Quality', items: ['Jest', 'Vitest', 'JUnit', 'Jasmine', 'SonarQube', 'k6'] },
 ];
 

@@ -93,7 +93,7 @@ export default function Projects() {
       id="projects"
       eyebrow="Projects"
       title="Selected work"
-      intro="Recent backend and AI projects first, then earlier product work with demo videos."
+      intro="Recent projects first, then earlier product work with demo videos."
     >
       <div className="grid gap-6">
         {featuredProjects.map((p, i) => (

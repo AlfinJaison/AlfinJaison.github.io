@@ -1,11 +1,10 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { AuroraBackground } from './design-system/components';
 import Nav from './sections/Nav';
 import Hero from './sections/Hero';
-import Experience from './sections/Experience';
-import Projects from './sections/Projects';
-import Skills from './sections/Skills';
-import Contact from './sections/Contact';
+
+// Sections under the hero load as a separate chunk, right after the hero is on screen.
+const BelowFold = lazy(() => import(/* webpackChunkName: "below-fold" */ './sections/BelowFold'));
 
 export default function App() {
   return (
@@ -20,10 +19,9 @@ export default function App() {
       <Nav />
       <main id="main">
         <Hero />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Contact />
+        <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+          <BelowFold />
+        </Suspense>
       </main>
     </>
   );

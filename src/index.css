@@ -4,7 +4,7 @@
 
 @font-face {
   font-family: 'Jura';
-  src: local('Jura'), url(./fonts/Jura-Variable.ttf) format('truetype');
+  src: local('Jura'), url(./fonts/Jura-Variable-latin.woff2) format('woff2');
   font-weight: 300 700;
   font-display: swap;
 }

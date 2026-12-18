@@ -89,11 +89,27 @@ export function useActiveSection(ids) {
       },
       { rootMargin: '-45% 0px -50% 0px' }
     );
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
+    // Sections below the hero are code-split, so they can appear after this runs.
+    const watched = new Set();
+    const scan = () => {
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && !watched.has(el)) {
+          watched.add(el);
+          observer.observe(el);
+        }
+      });
+      return watched.size === ids.length;
+    };
+    let mutations;
+    if (!scan() && typeof MutationObserver !== 'undefined') {
+      mutations = new MutationObserver(() => scan() && mutations.disconnect());
+      mutations.observe(document.body, { childList: true, subtree: true });
+    }
+    return () => {
+      observer.disconnect();
+      mutations?.disconnect();
+    };
   }, [ids]);
 
   return active;

@@ -1,12 +1,15 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { AuroraBackground } from './design-system/components';
 import Nav from './sections/Nav';
 import Hero from './sections/Hero';
+import { markReady } from './boot';
 
 // Sections under the hero load as a separate chunk, right after the hero is on screen.
 const BelowFold = lazy(() => import(/* webpackChunkName: "below-fold" */ './sections/BelowFold'));
 
 export default function App() {
+  useEffect(() => markReady('app'), []);
+
   return (
     <>
       <a

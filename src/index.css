@@ -104,6 +104,13 @@
     opacity: 1;
     transform: none;
   }
+
+  /* Hold fade-ins while the loading screen is up, so the hero's entrance
+     plays once it's gone instead of behind it (see src/boot.js). */
+  html:not(.app-ready) .reveal.is-visible {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
 }
 
 /* ---------- Motion safety ----------

@@ -24,7 +24,7 @@ export default function Hero() {
 
       <Reveal delay={160}>
         <p className="mt-4 font-display text-2xl font-semibold sm:text-3xl">
-          <span className="text-aurora motion-safe:animate-gradient-pan">{profile.role}</span>
+          <span className="text-aurora">{profile.role}</span>
         </p>
         <p className="mt-2 font-mono text-sm text-ink-400 sm:text-base">{profile.tagline}</p>
       </Reveal>

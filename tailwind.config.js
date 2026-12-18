@@ -47,10 +47,6 @@ module.exports = {
           '33%': { transform: 'translate3d(6%,-4%,0) scale(1.08)' },
           '66%': { transform: 'translate3d(-5%,5%,0) scale(0.95)' },
         },
-        'gradient-pan': {
-          '0%, 100%': { backgroundPosition: '0% 50%' },
-          '50%': { backgroundPosition: '100% 50%' },
-        },
         'pulse-dot': {
           '0%, 100%': { opacity: '1', transform: 'scale(1)' },
           '50%': { opacity: '0.4', transform: 'scale(0.8)' },
@@ -59,7 +55,6 @@ module.exports = {
       animation: {
         'aurora-drift': 'aurora-drift 22s ease-in-out infinite',
         'aurora-drift-slow': 'aurora-drift 30s ease-in-out infinite reverse',
-        'gradient-pan': 'gradient-pan 8s ease-in-out infinite',
         'pulse-dot': 'pulse-dot 2s ease-in-out infinite',
       },
       transitionTimingFunction: {
